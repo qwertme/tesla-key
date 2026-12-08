@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Tesla sign-in complete</title>
+<style>
+  body { font: 16px/1.5 -apple-system, system-ui, sans-serif; max-width: 34rem; margin: 15vh auto; padding: 0 1.5rem; color: #1d1d1f; }
+  button { font: inherit; padding: .6rem 1.2rem; border-radius: .5rem; border: 0; background: #1d1d1f; color: #fff; cursor: pointer; }
+  #done { color: #2e7d32; margin-left: .75rem; }
+</style>
+</head>
+<body>
+<h1>Sign-in complete</h1>
+<p>Copy this page's address, then tell Claude it's copied. The code in it works once and expires within minutes.</p>
+<button id="copy">Copy address</button><span id="done" hidden>Copied</span>
+<script>
+  document.getElementById('copy').onclick = async () => {
+    await navigator.clipboard.writeText(location.href);
+    document.getElementById('done').hidden = false;
+  };
+</script>
+</body>
+</html>
